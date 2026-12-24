@@ -1,0 +1,21 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        v: [S, M]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '25' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '9.8.0' }
+      - run: unzip Enhanced_pet_1_0_${{ matrix.v }}_fabric.zip -d src_${{ matrix.v }}
+      - run: gradle -p src_${{ matrix.v }} build --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Enhanced_pet_${{ matrix.v }}
+          path: src_${{ matrix.v }}/build/libs/*.jar
