@@ -14,7 +14,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '9.8.0' }
       - run: unzip Enhanced_pet_1_0_${{ matrix.v }}_fabric.zip -d src_${{ matrix.v }}
-      - run: gradle -p src_${{ matrix.v }} build --stacktrace
+      - run: gradle -p src_${{ matrix.v }} build
       - uses: actions/upload-artifact@v4
         with:
           name: Enhanced_pet_${{ matrix.v }}
